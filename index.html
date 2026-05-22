@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mind Warp | Brain Sharpener</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="stars-container"></div>
+    <div
+      id="debug-log"
+      style="
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        background: rgba(0, 0, 0, 0.8);
+        color: #00ff00;
+        padding: 10px;
+        font-family: monospace;
+        font-size: 10px;
+        z-index: 10000;
+        border: 1px solid #00ff00;
+        border-radius: 5px;
+        max-width: 250px;
+        display: none;
+      "
+    ></div>
+
+    <div class="game-container">
+      <!-- Dashboard Link -->
+
+      <!-- Start Screen -->
+      <div id="start-screen" class="panel">
+        <h1 class="glitch-text" data-text="MIND WARP">MIND WARP</h1>
+        <p class="description">
+          Твой разум — это совершенное оружие. Готов ли ты его откалибровать?
+        </p>
+
+        <div class="game-selection">
+          <button id="start-mindwarp" class="primary-btn">
+            ВЗЛОМ РЕАЛЬНОСТИ
+          </button>
+          <button id="start-decoder" class="primary-btn expert-btn">
+            КОД ПОГИБЕЛИ
+          </button>
+          <button id="start-matrix" class="primary-btn matrix-btn">
+            НЕЙРО-МАТРИЦА
+          </button>
+        </div>
+
+        <footer class="creative-footer">
+          <div class="footer-content">
+            <div class="footer-section">
+              <span class="system-tag"
+                >СТАТУС: <span class="pulse-dot"></span> СЕТЬ АКТИВНА</span
+              >
+              <span class="record-tag"
+                >ЛИМИТ: <span id="best-score">0</span></span
+              >
+            </div>
+            <div class="footer-links" style="display: none"></div>
+            <p class="copyright">© 2026 MIND WARP | НЕЙРО-ИНТЕРФЕЙС</p>
+          </div>
+        </footer>
+      </div>
+
+      <!-- Game Screen (Mind Warp) -->
+      <div id="game-screen" class="panel">
+        <div class="game-header">
+          <div class="level-box">LEVEL: <span id="current-level">1</span></div>
+          <div class="score-box">СЧЁТ: <span id="current-score">0</span></div>
+          <div class="timer-container">
+            <div id="timer-bar"></div>
+          </div>
+        </div>
+
+        <div class="word-display-area">
+          <h2 id="target-word">ГОТОВЫ?</h2>
+        </div>
+
+        <div id="options-grid" class="options-grid">
+          <!-- Buttons will be generated here -->
+        </div>
+      </div>
+
+      <!-- New Game Screen: Нейро-Дешифратор -->
+      <div id="decoder-screen" class="panel">
+        <div class="game-header">
+          <div class="level-box">
+            СТАТУС: <span id="decoder-status">LINK_READY</span>
+          </div>
+          <div class="score-box">ВЗЛОМ: <span id="decoder-score">0</span>%</div>
+          <div class="timer-container">
+            <div
+              id="stability-bar"
+              style="
+                width: 100%;
+                height: 100%;
+                background: #7000ff;
+                transition: width 0.1s linear;
+              "
+            ></div>
+          </div>
+        </div>
+
+        <div class="decoder-area">
+          <div id="sequence-display">
+            <!-- Sequence items appear here -->
+          </div>
+          <div id="input-zone" style="display: none">
+            <p class="input-hint">ПОВТОРИТЕ ПОСЛЕДОВАТЕЛЬНОСТЬ</p>
+            <div id="decoder-options" class="options-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- New Game Screen: Нейро-Матрица -->
+      <div id="matrix-screen" class="panel">
+        <div class="game-header">
+          <div class="level-box">УРОВЕНЬ: <span id="matrix-level">1</span></div>
+          <div class="score-box">ОЧКИ: <span id="matrix-score">0</span></div>
+          <div class="timer-container">
+            <div
+              id="matrix-timer-bar"
+              style="
+                width: 100%;
+                height: 100%;
+                background: #ffd700;
+                transition: width 0.1s linear;
+              "
+            ></div>
+          </div>
+        </div>
+
+        <div class="matrix-area">
+          <p id="matrix-hint" class="input-hint">СМОТРИ В ОБА!</p>
+          <div id="matrix-grid" class="matrix-grid">
+            <!-- Tiles will be generated here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Screen -->
+      <div id="game-over-screen" class="panel">
+        <h2 class="game-over-title">МОЗГ ВЗОРВАН!</h2>
+        <div class="final-stats">
+          <div class="final-stat">
+            <span>СЧЁТ</span>
+            <span id="final-score">0</span>
+          </div>
+          <div class="final-stat">
+            <span>РЕКОРД</span>
+            <span id="record-score">0</span>
+          </div>
+        </div>
+
+        <div id="unlock-area" style="display: none">
+          <button
+            id="singularity-btn"
+            class="primary-btn singularity-unlock-btn"
+          >
+            ENTER_SINGULARITY_PORTAL
+          </button>
+        </div>
+
+        <button id="restart-btn" class="secondary-btn">ПЕРЕЗАГРУЗКА</button>
+      </div>
+
+      <!-- Singularity Section: The Void -->
+      <div id="singularity-screen" class="panel">
+        <div class="glitch-wrapper">
+          <h2 class="glitch-text" data-text="ТОЧКА НЕВОЗВРАТА">
+            ТОЧКА НЕВОЗВРАТА
+          </h2>
+        </div>
+        <p
+          style="
+            color: #ffd700;
+            font-family: monospace;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+          "
+        >
+          РЕЖИМ_БОГА_АКТИВЕН // СТАБИЛЬНОСТЬ_ЯДРА_100%
+        </p>
+
+        <div class="singularity-core">
+          <canvas id="singularity-canvas"></canvas>
+          <div class="core-text">
+            <p class="evolution-label">УРОВЕНЬ ЭВОЛЮЦИИ РАЗУМА</p>
+            <p id="total-evolution-val">0</p>
+          </div>
+        </div>
+
+        <button
+          id="exit-singularity"
+          class="secondary-btn"
+          style="margin-top: 20px"
+        >
+          ВЕРНУТЬСЯ В МАТРИЦУ
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
